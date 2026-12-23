@@ -33,6 +33,15 @@ macOS 进程规则 `PROCESS-NAME,TV` 留在客户端配置。
 RULE-SET,https://raw.githubusercontent.com/reallinzc/Surge/main/AppleTV.list,Media,extended-matching
 ```
 
+## Tailscale DERP 规则
+
+[TailscaleDERP.list](TailscaleDERP.list) 由 `scripts/tailscale_derp_rules.py --update` 从[官方 DERP map](https://login.tailscale.com/derpmap/default) 生成，只含 DERP/STUN 节点的 IP，每天自动更新。
+与 `PROTOCOL,STUN` 组合使用：Tailscale / tsnet 的 NAT 探测直连，浏览器 WebRTC 等其他 STUN 仍按普通规则走，不暴露真实 IP。
+
+```ini
+AND,((PROTOCOL,STUN), (RULE-SET,https://raw.githubusercontent.com/reallinzc/Surge/main/TailscaleDERP.list,no-resolve)),DIRECT
+```
+
 ## Telegram DC regional rules
 
 Surge rule sets that split Telegram's official address space by the lowest

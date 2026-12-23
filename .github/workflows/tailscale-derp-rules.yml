@@ -1,0 +1,46 @@
+name: Tailscale DERP rules
+
+on:
+  push:
+    paths:
+      - 'TailscaleDERP.list'
+      - 'scripts/tailscale_derp_rules.py'
+      - '.github/workflows/tailscale-derp-rules.yml'
+  pull_request:
+    paths:
+      - 'TailscaleDERP.list'
+      - 'scripts/tailscale_derp_rules.py'
+      - '.github/workflows/tailscale-derp-rules.yml'
+  schedule:
+    - cron: "53 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate the checked-in list
+        run: python3 scripts/tailscale_derp_rules.py
+
+  update:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Regenerate from the official DERP map
+        run: python3 scripts/tailscale_derp_rules.py --update
+      - name: Commit when nodes changed
+        run: |
+          git diff --quiet -- TailscaleDERP.list && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898299+github-actions[bot]@users.noreply.github.com'
+          git add TailscaleDERP.list
+          git commit -m "Update TailscaleDERP.list from the official DERP map"
+          git push
