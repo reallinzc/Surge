@@ -1,0 +1,34 @@
+# NAME: TencentCloud
+# DESC: Tencent Cloud international sites and service endpoints (domains), for DIRECT
+# SOURCE: https://github.com/v2fly/domain-list-community data/qcloud (reviewed subset) plus tencentcloud.com, edgeone.ai, trtc.io
+# NOTE: IP ranges live in TencentOverseas.list, whose no-resolve rules cannot match requests made by domain.
+# NOTE: tencent.com, myqcloud.com, qcloud.com and tencent-cloud.com are already in skk domestic.conf.
+# NOTE: edgeone.app is customer-hosted content and is left out on purpose.
+# UPDATED: 2026-12-31
+
+# Sites and consoles
+DOMAIN-SUFFIX,tencentcloud.com
+DOMAIN-SUFFIX,edgeone.ai
+DOMAIN-SUFFIX,trtc.io
+
+# API, storage, registry
+DOMAIN-SUFFIX,tencentcloudapi.com
+DOMAIN-SUFFIX,tencentcos.cn
+DOMAIN-SUFFIX,tencentcos.com
+DOMAIN-SUFFIX,intltencentcos.com
+DOMAIN-SUFFIX,qcloudcos.com
+DOMAIN-SUFFIX,tencentcs.com
+DOMAIN-SUFFIX,tencentyun.com
+DOMAIN-SUFFIX,tencentcloudcr.com
+
+# Managed service endpoints
+DOMAIN-SUFFIX,tencentcdb.com
+DOMAIN-SUFFIX,tencentclb.com
+DOMAIN-SUFFIX,tencentelasticsearch.com
+DOMAIN-SUFFIX,tencentcloudses.com
+DOMAIN-SUFFIX,tencentcloudmaas.com
+DOMAIN-SUFFIX,tencentmaas.com
+
+# Frontend monitoring (Singapore / US)
+DOMAIN-SUFFIX,rumt-sg.com
+DOMAIN-SUFFIX,rumt-us.com

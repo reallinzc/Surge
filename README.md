@@ -42,6 +42,16 @@ RULE-SET,https://raw.githubusercontent.com/reallinzc/Surge/main/AppleTV.list,Med
 AND,((PROTOCOL,STUN), (RULE-SET,https://raw.githubusercontent.com/reallinzc/Surge/main/TailscaleDERP.list,no-resolve)),DIRECT
 ```
 
+## 腾讯云海外规则
+
+[TencentCloud.list](TencentCloud.list)：腾讯云国际站、控制台、API、COS、镜像仓库等域名，直连用，人工维护。
+[TencentOverseas.list](TencentOverseas.list) 只含海外 IP 段且带 `no-resolve`，按域名访问时不会命中，两份配合使用。
+`edgeone.ai` 会被 skk `global.conf` 的 `.ai` 后缀命中，所以这条要放在 `global.conf` 之前。
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/reallinzc/Surge/main/TencentCloud.list,DIRECT,extended-matching
+```
+
 ## Telegram DC regional rules
 
 Surge rule sets that split Telegram's official address space by the lowest
